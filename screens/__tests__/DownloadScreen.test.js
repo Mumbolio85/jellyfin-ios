@@ -8,20 +8,23 @@
  */
 
 import { NavigationContainer } from '@react-navigation/native';
-import { act, render } from '@testing-library/react-native';
+import { act, fireEvent, render } from '@testing-library/react-native';
 import React from 'react';
 
+import { DownloadStatus } from '../../features/downloads/constants/DownloadStatus';
 import { useStores } from '../../hooks/useStores';
 import DownloadModel from '../../models/DownloadModel';
 import DownloadScreen from '../DownloadScreen';
 
 const mockSetOptions = jest.fn();
+const mockNavigate = jest.fn();
 jest.mock('@react-navigation/native', () => {
 	const actualNav = jest.requireActual('@react-navigation/native');
 	return {
 		...actualNav,
 		useNavigation: () => ({
-			setOptions: mockSetOptions
+			setOptions: mockSetOptions,
+			navigate: mockNavigate
 		})
 	};
 });
@@ -37,6 +40,7 @@ const DOWNLOAD_1 = new DownloadModel(
 	'file name.mkv',
 	'https://example.com/download'
 );
+DOWNLOAD_1.status = DownloadStatus.Complete;
 
 const DOWNLOAD_2 = new DownloadModel(
 	{
@@ -49,16 +53,28 @@ const DOWNLOAD_2 = new DownloadModel(
 	'other file name.mkv',
 	'https://test2.example.com/download'
 );
+DOWNLOAD_2.status = DownloadStatus.Complete;
 
 const mockDownloadStore = {
 	downloads: new Map([[ DOWNLOAD_1.key, DOWNLOAD_1 ], [ DOWNLOAD_2.key, DOWNLOAD_2 ]]),
-	add: (v) => act(() => { mockDownloadStore.downloads = new Map([ ...mockDownloadStore.downloads, [ v.key, v ]]); })
+	update: jest.fn()
+};
+
+const mockDownloadsSelectionStore = {
+	isEditMode: false,
+	selectedKeys: new Set(),
+	enterEditMode: jest.fn(),
+	exitEditMode: jest.fn(),
+	toggleSelected: jest.fn(),
+	toggleGroup: jest.fn()
 };
 
 jest.mock('../../hooks/useStores');
 useStores.mockImplementation(() => ({
 	rootStore: {},
-	downloadStore: mockDownloadStore
+	downloadStore: mockDownloadStore,
+	downloadsSelectionStore: mockDownloadsSelectionStore,
+	mediaStore: { set: jest.fn() }
 }));
 
 describe('DownloadScreen', () => {
@@ -71,5 +87,40 @@ describe('DownloadScreen', () => {
 
 		expect(v.toJSON()).toMatchSnapshot();
 		expect(mockSetOptions).toHaveBeenCalled();
+
+		expect(v.getByText('title')).toBeTruthy();
+		expect(v.getByText('other title')).toBeTruthy();
+	});
+
+	it('should render the empty state when there are no downloads', () => {
+		useStores.mockImplementationOnce(() => ({
+			rootStore: {},
+			downloadStore: { downloads: new Map(), update: jest.fn() },
+			downloadsSelectionStore: mockDownloadsSelectionStore,
+			mediaStore: { set: jest.fn() }
+		}));
+
+		const { getByTestId } = render(
+			<NavigationContainer>
+				<DownloadScreen />
+			</NavigationContainer>
+		);
+
+		expect(getByTestId('error-view-heading')).toBeTruthy();
+	});
+
+	it('should re-order tiles when the sort mode is toggled', () => {
+		const { getByTestId, getAllByTestId } = render(
+			<NavigationContainer>
+				<DownloadScreen />
+			</NavigationContainer>
+		);
+
+		act(() => {
+			fireEvent.press(getByTestId('name'));
+		});
+
+		const titles = getAllByTestId('title').map(t => t.children.join(''));
+		expect(titles).toEqual([ 'other title', 'title' ]);
 	});
 });

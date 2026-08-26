@@ -16,9 +16,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Screens } from '../constants/Screens';
 import { useStores } from '../hooks/useStores';
-import DownloadScreen from '../screens/DownloadScreen';
 import { getIconName } from '../utils/Icons';
 
+import DownloadsNavigator from './DownloadsNavigator';
 import HomeNavigator from './HomeNavigator';
 import SettingsNavigator from './SettingsNavigator';
 
@@ -89,10 +89,9 @@ const TabNavigator = () => {
 			/>
 			<Tab.Screen
 				name={Screens.DownloadsTab}
-				component={DownloadScreen}
+				component={DownloadsNavigator}
 				options={{
 					title: t('headings.downloads'),
-					headerShown: true,
 					tabBarAccessibilityLabel: t('headings.downloads'),
 					tabBarBadge: downloadStore.getNewDownloadCount() > 0 ? downloadStore.getNewDownloadCount() : undefined
 				}}

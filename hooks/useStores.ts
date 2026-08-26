@@ -6,6 +6,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import { useDownloadsSelectionStore } from '../stores/DownloadsSelectionStore';
 import { useDownloadStore } from '../stores/DownloadStore';
 import { useMediaStore } from '../stores/MediaStore';
 import { useRootStore } from '../stores/RootStore';
@@ -16,6 +17,7 @@ import { useSettingStore } from '../stores/SettingStore';
 export const useStores = () => ({
 	rootStore: useRootStore(),
 	downloadStore: useDownloadStore(),
+	downloadsSelectionStore: useDownloadsSelectionStore(),
 	serverStore: useServerStore(),
 	mediaStore: useMediaStore(),
 	settingStore: useSettingStore()

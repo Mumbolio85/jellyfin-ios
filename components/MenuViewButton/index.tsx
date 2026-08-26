@@ -17,11 +17,12 @@ import type { MenuViewButtonProps } from './types';
  */
 const MenuViewButton: FC<MenuViewButtonProps> = ({
 	disabled,
+	children,
 	...menuProps
 }) => {
 	const { theme } = useContext(ThemeContext);
 
-	const button = (
+	const button = children ?? (
 		<ListItem.Chevron
 			name='ellipsis-horizontal'
 			type='ionicon'
@@ -43,7 +44,7 @@ const MenuViewButton: FC<MenuViewButtonProps> = ({
 		);
 	}
 
-	return button;
+	return <>{button}</>;
 };
 
 MenuViewButton.displayName = 'MenuViewButton';

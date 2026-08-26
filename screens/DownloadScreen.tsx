@@ -11,102 +11,39 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import * as FileSystem from 'expo-file-system';
 import * as Linking from 'expo-linking';
 import * as Sharing from 'expo-sharing';
-import React, { useCallback, useContext, useState } from 'react';
+import React, { useCallback, useContext, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, FlatList, StyleSheet, View } from 'react-native';
-import { Button, ThemeContext } from 'react-native-elements';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { Button, Text, ThemeContext } from 'react-native-elements';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ErrorView from '../components/ErrorView';
 import { Screens } from '../constants/Screens';
-import DownloadListItem from '../features/downloads/components/DownloadListItem';
+import DownloadGrid, { type DownloadSortMode } from '../features/downloads/components/DownloadGrid';
+import DownloadSortButton from '../features/downloads/components/DownloadSortButton';
 import { DownloadAction } from '../features/downloads/constants/DownloadAction';
 import { DownloadStatus } from '../features/downloads/constants/DownloadStatus';
-import { getDownloadItemActions } from '../features/downloads/utils/downloadItemActions';
+import { useDeleteDownloads } from '../features/downloads/hooks/useDeleteDownloads';
+import type { DownloadTileGroup } from '../features/downloads/utils/groupDownloads';
 import { useStores } from '../hooks/useStores';
 import type DownloadModel from '../models/DownloadModel';
 import { getFilesUri } from '../utils/File';
 
-const Hairline = () => <View style={{ height: StyleSheet.hairlineWidth }} />;
-
 const DownloadScreen = () => {
 	const navigation = useNavigation();
-	const { downloadStore, mediaStore } = useStores();
+	const { downloadStore, downloadsSelectionStore, mediaStore } = useStores();
 	const { t } = useTranslation();
 	const { theme } = useContext(ThemeContext);
-	const [ isEditMode, setIsEditMode ] = useState(false);
-	const [ selectedItems, setSelectedItems ] = useState<DownloadModel[]>([]);
+	const { onDeleteItems } = useDeleteDownloads();
+	const [ sortMode, setSortMode ] = useState<DownloadSortMode>('date');
 
-	const exitEditMode = useCallback(() => {
-		setIsEditMode(false);
-		setSelectedItems([]);
-	}, []);
+	const downloads = useMemo(() => Array.from(downloadStore.downloads.values()), [ downloadStore.downloads ]);
 
-	const deleteItem = useCallback(async (download: DownloadModel) => {
-		// TODO: Add user messaging on errors
-		try {
-			// Delete the download file
-			await FileSystem.deleteAsync(download.uri, { idempotent: true });
+	const selectedDownloads = useMemo(() => (
+		downloads.filter(d => downloadsSelectionStore.selectedKeys.has(d.key))
+	), [ downloads, downloadsSelectionStore.selectedKeys ]);
 
-			// Get the path for each subdirectory the item exists in descending order
-			// i.e. [ 'Downloads/Series Name/Season 1/', 'Downloads/Series Name/', 'Downloads/' ]
-			const pathParts = download.relativePath.split('/').filter(p => p);
-			const checkPaths: string[] = [];
-			for (let i = pathParts.length; i > 0; i--) {
-				checkPaths.push(pathParts.slice(0, i).join('/') + '/');
-			}
-			// Iterate over each subdirectory
-			for (const p of checkPaths) {
-				const uri = encodeURI(`${FileSystem.documentDirectory}${p}`);
-				const info = await FileSystem.getInfoAsync(uri);
-				// Verify the subdirectory exists and is a directory
-				if (info.exists && info.isDirectory) {
-					// Delete the subdirectory if it is empty
-					const contents = await FileSystem.readDirectoryAsync(uri);
-					if (!contents.length) {
-						console.debug('Deleting empty subdirectory', p);
-						await FileSystem.deleteAsync(uri, { idempotent: true });
-					} else {
-						// If a subdirectory has content do not continue checking parents
-						console.debug('Skipping subdirectory with content', p, contents);
-						break;
-					}
-				}
-			}
-
-			// Delete the store value
-			downloadStore.delete(download);
-			console.log('[DownloadScreen] download "%s" deleted', download.title);
-		} catch (e) {
-			console.error('[DownloadScreen] Failed to delete download', e);
-		}
-	}, [ downloadStore ]);
-
-	const onDeleteItems = useCallback((downloads: DownloadModel[]) => {
-		Alert.alert(
-			t('alerts.deleteDownloads.title'),
-			t('alerts.deleteDownloads.description'),
-			[
-				{
-					text: t('common.cancel'),
-					onPress: exitEditMode
-				},
-				{
-					text: t('alerts.deleteDownloads.confirm', { downloadCount: downloads.length }),
-					onPress: () => {
-						Promise.allSettled(downloads.map(deleteItem))
-							.finally(exitEditMode)
-							.catch(err => {
-								console.warn('[DownloadScreen] failed deleting items', err);
-							});
-					},
-					style: 'destructive'
-				}
-			]
-		);
-	}, [ deleteItem, exitEditMode, t ]);
-
-	const onAction = useCallback(async (action: DownloadAction, item: DownloadModel) => {
+	const onAction = useCallback(async (item: DownloadModel, action: DownloadAction) => {
 		// TODO: Allow retrying/removing failed downloads
 		if (item.status === DownloadStatus.Failed) return;
 
@@ -159,27 +96,38 @@ const DownloadScreen = () => {
 		}
 	}, [ downloadStore, mediaStore, onDeleteItems, t ]);
 
+	const onOpenGroup = useCallback((group: DownloadTileGroup) => {
+		navigation.navigate(Screens.DownloadSeriesScreen, {
+			groupKey: group.key,
+			groupTitle: group.title
+		});
+	}, [ navigation ]);
+
+	const onDeleteGroup = useCallback((group: DownloadTileGroup) => {
+		onDeleteItems(group.items);
+	}, [ onDeleteItems ]);
+
 	React.useLayoutEffect(() => {
 		navigation.setOptions({
 			headerLeft: () => (
-				isEditMode ?
+				downloadsSelectionStore.isEditMode ?
 					<Button
 						title={t('common.cancel')}
 						type='clear'
-						onPress={exitEditMode}
+						onPress={downloadsSelectionStore.exitEditMode}
 						style={styles.leftButton}
 					/> :
 					null
 			),
 			headerRight: () => (
-				isEditMode ?
+				downloadsSelectionStore.isEditMode ?
 					<Button
 						title={t('common.delete')}
 						type='clear'
 						style={styles.rightButton}
-						disabled={selectedItems.length < 1}
+						disabled={selectedDownloads.length < 1}
 						onPress={() => {
-							onDeleteItems(selectedItems);
+							onDeleteItems(selectedDownloads);
 						}}
 					/> :
 					<Button
@@ -187,13 +135,11 @@ const DownloadScreen = () => {
 						type='clear'
 						style={styles.rightButton}
 						disabled={downloadStore.downloads.size < 1}
-						onPress={() => {
-							setIsEditMode(true);
-						}}
+						onPress={downloadsSelectionStore.enterEditMode}
 					/>
 			)
 		});
-	}, [ navigation, isEditMode, onDeleteItems, selectedItems, downloadStore.downloads, t ]);
+	}, [ navigation, downloadsSelectionStore, onDeleteItems, selectedDownloads, downloadStore.downloads, t ]);
 
 	useFocusEffect(
 		useCallback(() => {
@@ -207,26 +153,6 @@ const DownloadScreen = () => {
 		}, [ downloadStore.downloads ])
 	);
 
-	const toggleSelectedItem = useCallback((item: DownloadModel) => (
-		setSelectedItems(prev => (
-			prev.some(s => s.key === item.key)
-				? prev.filter(s => s.key !== item.key)
-				: [ ...prev, item ])
-		)
-	), []);
-
-	const renderDownloadItem = useCallback(({ item, index }: { item: DownloadModel, index: number }) => (
-		<DownloadListItem
-			item={item}
-			index={index}
-			actions={getDownloadItemActions(item)}
-			onAction={a => onAction(a, item)}
-			isEditMode={isEditMode}
-			isSelected={selectedItems.some(s => s.key === item.key)}
-			onSelect={() => toggleSelectedItem(item)}
-		/>
-	), [ isEditMode, onAction, selectedItems, toggleSelectedItem ]);
-
 	return (
 		<SafeAreaView
 			style={{
@@ -236,15 +162,19 @@ const DownloadScreen = () => {
 			edges={[ 'right', 'left' ]}
 		>
 			{downloadStore.downloads.size > 0 ? (
-				<FlatList
-					data={Array.from(downloadStore.downloads.values())}
-					extraData={downloadStore.downloads}
-					renderItem={renderDownloadItem}
-					keyExtractor={item => `download-${item.key}`}
-					// Add header/footer spacing to avoid list item border overlap
-					ListHeaderComponent={Hairline}
-					ListFooterComponent={Hairline}
-				/>
+				<ScrollView>
+					<View style={styles.sortRow}>
+						<Text style={styles.sortLabel}>{t('downloads.sortBy')}</Text>
+						<DownloadSortButton sortMode={sortMode} onChange={setSortMode} />
+					</View>
+					<DownloadGrid
+						downloads={downloads}
+						sortMode={sortMode}
+						onAction={onAction}
+						onOpenGroup={onOpenGroup}
+						onDeleteGroup={onDeleteGroup}
+					/>
+				</ScrollView>
 			) : (
 				<ErrorView
 					icon={{
@@ -268,9 +198,19 @@ const styles = StyleSheet.create({
 	},
 	rightButton: {
 		marginRight: 8
+	},
+	sortRow: {
+		flexDirection: 'row',
+		alignItems: 'center',
+		paddingHorizontal: 15,
+		paddingTop: 15
+	},
+	sortLabel: {
+		opacity: 0.6,
+		marginRight: 6
 	}
 });
 
-DownloadScreen.displayName = Screens.DownloadsTab;
+DownloadScreen.displayName = Screens.DownloadsScreen;
 
 export default DownloadScreen;

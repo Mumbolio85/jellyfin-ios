@@ -10,7 +10,7 @@ import { compareVersions } from '@jellyfin/sdk/lib/utils/versioning';
 import { MenuView } from '@react-native-menu/menu';
 import React, { useCallback, useContext, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActionSheetIOS, Platform } from 'react-native';
+import { ActionSheetIOS, Platform, Pressable } from 'react-native';
 import { ListItem, ThemeContext } from 'react-native-elements';
 
 import type { MenuViewButtonProps } from './types';
@@ -23,6 +23,7 @@ const isMenuSupported = !Platform.Version // Version is undefined in tests
  */
 const MenuViewButton: FC<MenuViewButtonProps> = ({
 	disabled,
+	children,
 	...menuProps
 }) => {
 	const { theme } = useContext(ThemeContext);
@@ -56,7 +57,7 @@ const MenuViewButton: FC<MenuViewButtonProps> = ({
 		);
 	}, [ disabled, menuProps.actions, menuProps.onPressAction, menuProps.themeVariant, t ]);
 
-	const button = (
+	const button = children ?? (
 		<ListItem.Chevron
 			name='ellipsis-horizontal'
 			type='ionicon'
@@ -66,7 +67,6 @@ const MenuViewButton: FC<MenuViewButtonProps> = ({
 			disabledStyle={{
 				backgroundColor: 'transparent'
 			}}
-			onPress={onPress}
 		/>
 	);
 
@@ -78,7 +78,12 @@ const MenuViewButton: FC<MenuViewButtonProps> = ({
 		);
 	}
 
-	return button;
+	// Pre-iOS 13 fallback: no native MenuView, so the button opens an ActionSheet instead.
+	return (
+		<Pressable onPress={disabled ? undefined : onPress} disabled={disabled}>
+			{button}
+		</Pressable>
+	);
 };
 
 MenuViewButton.displayName = 'MenuViewButton';

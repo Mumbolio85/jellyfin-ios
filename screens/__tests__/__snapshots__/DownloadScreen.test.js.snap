@@ -15,239 +15,64 @@ exports[`DownloadScreen should render correctly 1`] = `
     }
   }
 >
-  <RCTScrollView
-    ListFooterComponent={[Function]}
-    ListHeaderComponent={[Function]}
-    data={
-      Array [
-        DownloadModel {
-          "apiKey": "api-key",
-          "canPlay": false,
-          "downloadUrl": "https://example.com/download",
-          "filename": "file name.mkv",
-          "isNew": true,
-          "item": Object {
-            "Id": "item-id",
-            "Name": "title",
-            "ServerId": "server-id",
-          },
-          "serverUrl": "https://example.com/",
-          "sessionId": "uuid-0",
-          "status": "pending",
-        },
-        DownloadModel {
-          "apiKey": "api-key",
-          "canPlay": false,
-          "downloadUrl": "https://test2.example.com/download",
-          "filename": "other file name.mkv",
-          "isNew": true,
-          "item": Object {
-            "Id": "item-id-2",
-            "Name": "other title",
-            "ServerId": "server-id",
-          },
-          "serverUrl": "https://test2.example.com/",
-          "sessionId": "uuid-1",
-          "status": "pending",
-        },
-      ]
-    }
-    extraData={
-      Map {
-        "server-id_item-id" => DownloadModel {
-          "apiKey": "api-key",
-          "canPlay": false,
-          "downloadUrl": "https://example.com/download",
-          "filename": "file name.mkv",
-          "isNew": true,
-          "item": Object {
-            "Id": "item-id",
-            "Name": "title",
-            "ServerId": "server-id",
-          },
-          "serverUrl": "https://example.com/",
-          "sessionId": "uuid-0",
-          "status": "pending",
-        },
-        "server-id_item-id-2" => DownloadModel {
-          "apiKey": "api-key",
-          "canPlay": false,
-          "downloadUrl": "https://test2.example.com/download",
-          "filename": "other file name.mkv",
-          "isNew": true,
-          "item": Object {
-            "Id": "item-id-2",
-            "Name": "other title",
-            "ServerId": "server-id",
-          },
-          "serverUrl": "https://test2.example.com/",
-          "sessionId": "uuid-1",
-          "status": "pending",
-        },
-      }
-    }
-    getItem={[Function]}
-    getItemCount={[Function]}
-    keyExtractor={[Function]}
-    onContentSizeChange={[Function]}
-    onLayout={[Function]}
-    onMomentumScrollBegin={[Function]}
-    onMomentumScrollEnd={[Function]}
-    onScroll={[Function]}
-    onScrollBeginDrag={[Function]}
-    onScrollEndDrag={[Function]}
-    removeClippedSubviews={false}
-    renderItem={[Function]}
-    scrollEventThrottle={50}
-    stickyHeaderIndices={Array []}
-    viewabilityConfigCallbackPairs={Array []}
-  >
+  <RCTScrollView>
     <View>
       <View
-        onLayout={[Function]}
+        style={
+          Object {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "paddingHorizontal": 15,
+            "paddingTop": 15,
+          }
+        }
       >
-        <View
+        <Text
           style={
             Object {
-              "height": 0.5,
+              "color": "#242424",
+              "marginRight": 6,
+              "opacity": 0.6,
             }
           }
-        />
-      </View>
-      <View
-        onLayout={[Function]}
-        style={null}
-      >
-        <View
-          testID="list-item"
         >
+          downloads.sortBy
+        </Text>
+        <View
+          testID="sort-menu"
+        >
+          <Button
+            onPress={[Function]}
+            testID="name"
+            title="downloads.sortByName"
+          />
+          <Button
+            onPress={[Function]}
+            testID="date"
+            title="downloads.sortByDate"
+          />
           <View
             style={
               Object {
                 "alignItems": "center",
-                "backgroundColor": "#ffffff",
-                "borderBottomWidth": 0.5,
-                "borderColor": "#bcbbc1",
-                "borderTopWidth": 0.5,
                 "flexDirection": "row",
-                "padding": 14,
               }
             }
-            testID="padView"
+            testID="sort-button"
           >
-            <View
+            <Text
               style={
-                Array [
-                  Object {
-                    "alignItems": "flex-start",
-                    "flex": 1,
-                    "justifyContent": "center",
-                  },
-                  undefined,
-                ]
-              }
-              theme={
                 Object {
-                  "colors": Object {
-                    "black": "#242424",
-                    "disabled": "hsl(208, 8%, 90%)",
-                    "divider": "#bcbbc1",
-                    "error": "#ff190c",
-                    "grey0": "#393e42",
-                    "grey1": "#43484d",
-                    "grey2": "#5e6977",
-                    "grey3": "#86939e",
-                    "grey4": "#bdc6cf",
-                    "grey5": "#e1e8ee",
-                    "greyOutline": "#bbb",
-                    "platform": Object {
-                      "android": Object {
-                        "error": "#f44336",
-                        "grey": "rgba(0, 0, 0, 0.54)",
-                        "primary": "#2196f3",
-                        "searchBg": "#dcdce1",
-                        "secondary": "#9C27B0",
-                        "success": "#4caf50",
-                        "warning": "#ffeb3b",
-                      },
-                      "default": Object {
-                        "error": "#ff3b30",
-                        "grey": "#7d7d7d",
-                        "primary": "#007aff",
-                        "searchBg": "#dcdce1",
-                        "secondary": "#5856d6",
-                        "success": "#4cd964",
-                        "warning": "#ffcc00",
-                      },
-                      "ios": Object {
-                        "error": "#ff3b30",
-                        "grey": "#7d7d7d",
-                        "primary": "#007aff",
-                        "searchBg": "#dcdce1",
-                        "secondary": "#5856d6",
-                        "success": "#4cd964",
-                        "warning": "#ffcc00",
-                      },
-                      "web": Object {
-                        "error": "#ff190c",
-                        "grey": "#393e42",
-                        "primary": "#2089dc",
-                        "searchBg": "#303337",
-                        "secondary": "#ca71eb",
-                        "success": "#52c41a",
-                        "warning": "#faad14",
-                      },
-                    },
-                    "primary": "#2089dc",
-                    "searchBg": "#303337",
-                    "secondary": "#ca71eb",
-                    "success": "#52c41a",
-                    "warning": "#faad14",
-                    "white": "#ffffff",
-                  },
+                  "color": "#2089dc",
+                  "marginRight": 4,
                 }
               }
             >
-              <Text
-                ellipsizeMode="tail"
-                numberOfLines={1}
-                style={
-                  Object {
-                    "backgroundColor": "transparent",
-                    "color": "#242424",
-                    "fontSize": 17,
-                  }
-                }
-                testID="title"
-              >
-                title
-              </Text>
-              <Text
-                ellipsizeMode="tail"
-                numberOfLines={1}
-                style={
-                  Object {
-                    "backgroundColor": "transparent",
-                    "color": "#242424",
-                    "fontSize": 15,
-                  }
-                }
-                testID="subtitle"
-              >
-                file name.mp4
-              </Text>
-            </View>
+              downloads.sortByDate
+            </Text>
             <View
               style={
                 Object {
-                  "paddingLeft": 16,
-                }
-              }
-            />
-            <View
-              style={
-                Object {
-                  "alignSelf": "center",
                   "overflow": "hidden",
                 }
               }
@@ -270,143 +95,82 @@ exports[`DownloadScreen should render correctly 1`] = `
         </View>
       </View>
       <View
-        onLayout={[Function]}
-        style={null}
+        testID="section"
       >
+        <Text
+          style={
+            Object {
+              "color": "#242424",
+              "fontSize": 28.285714285714285,
+              "marginHorizontal": 15,
+              "marginTop": 15,
+            }
+          }
+          testID="section-title"
+        >
+          downloads.sections.movies
+        </Text>
         <View
-          testID="list-item"
+          style={
+            Object {
+              "flexDirection": "row",
+              "flexWrap": "wrap",
+              "justifyContent": "space-between",
+              "paddingHorizontal": 15,
+              "paddingTop": 10,
+            }
+          }
         >
           <View
+            accessibilityLabel="other title, other file name.mp4"
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
             style={
-              Object {
-                "alignItems": "center",
-                "backgroundColor": "#ffffff",
-                "borderBottomWidth": 0.5,
-                "borderColor": "#bcbbc1",
-                "flexDirection": "row",
-                "padding": 14,
-              }
+              Array [
+                Object {
+                  "aspectRatio": 1,
+                  "borderRadius": 8,
+                  "flexBasis": "46%",
+                  "justifyContent": "flex-end",
+                  "marginBottom": 12,
+                  "padding": 8,
+                },
+                Object {
+                  "backgroundColor": "#5B8DEF",
+                },
+                undefined,
+              ]
             }
-            testID="padView"
+            testID="tile"
           >
             <View
               style={
-                Array [
-                  Object {
-                    "alignItems": "flex-start",
-                    "flex": 1,
-                    "justifyContent": "center",
-                  },
-                  undefined,
-                ]
-              }
-              theme={
                 Object {
-                  "colors": Object {
-                    "black": "#242424",
-                    "disabled": "hsl(208, 8%, 90%)",
-                    "divider": "#bcbbc1",
-                    "error": "#ff190c",
-                    "grey0": "#393e42",
-                    "grey1": "#43484d",
-                    "grey2": "#5e6977",
-                    "grey3": "#86939e",
-                    "grey4": "#bdc6cf",
-                    "grey5": "#e1e8ee",
-                    "greyOutline": "#bbb",
-                    "platform": Object {
-                      "android": Object {
-                        "error": "#f44336",
-                        "grey": "rgba(0, 0, 0, 0.54)",
-                        "primary": "#2196f3",
-                        "searchBg": "#dcdce1",
-                        "secondary": "#9C27B0",
-                        "success": "#4caf50",
-                        "warning": "#ffeb3b",
-                      },
-                      "default": Object {
-                        "error": "#ff3b30",
-                        "grey": "#7d7d7d",
-                        "primary": "#007aff",
-                        "searchBg": "#dcdce1",
-                        "secondary": "#5856d6",
-                        "success": "#4cd964",
-                        "warning": "#ffcc00",
-                      },
-                      "ios": Object {
-                        "error": "#ff3b30",
-                        "grey": "#7d7d7d",
-                        "primary": "#007aff",
-                        "searchBg": "#dcdce1",
-                        "secondary": "#5856d6",
-                        "success": "#4cd964",
-                        "warning": "#ffcc00",
-                      },
-                      "web": Object {
-                        "error": "#ff190c",
-                        "grey": "#393e42",
-                        "primary": "#2089dc",
-                        "searchBg": "#303337",
-                        "secondary": "#ca71eb",
-                        "success": "#52c41a",
-                        "warning": "#faad14",
-                      },
-                    },
-                    "primary": "#2089dc",
-                    "searchBg": "#303337",
-                    "secondary": "#ca71eb",
-                    "success": "#52c41a",
-                    "warning": "#faad14",
-                    "white": "#ffffff",
-                  },
-                }
-              }
-            >
-              <Text
-                ellipsizeMode="tail"
-                numberOfLines={1}
-                style={
-                  Object {
-                    "backgroundColor": "transparent",
-                    "color": "#242424",
-                    "fontSize": 17,
-                  }
-                }
-                testID="title"
-              >
-                other title
-              </Text>
-              <Text
-                ellipsizeMode="tail"
-                numberOfLines={1}
-                style={
-                  Object {
-                    "backgroundColor": "transparent",
-                    "color": "#242424",
-                    "fontSize": 15,
-                  }
-                }
-                testID="subtitle"
-              >
-                other file name.mp4
-              </Text>
-            </View>
-            <View
-              style={
-                Object {
-                  "paddingLeft": 16,
-                }
-              }
-            />
-            <View
-              style={
-                Object {
-                  "alignSelf": "center",
                   "overflow": "hidden",
                 }
               }
             >
-              <View>
+              <View
+                style={
+                  Object {
+                    "alignSelf": "center",
+                    "opacity": 0.35,
+                    "position": "absolute",
+                    "top": "30%",
+                  }
+                }
+                testID="watermark-icon"
+              >
                 <View
                   style={
                     Object {
@@ -420,19 +184,240 @@ exports[`DownloadScreen should render correctly 1`] = `
                 </View>
               </View>
             </View>
+            <View
+              style={
+                Object {
+                  "position": "absolute",
+                  "right": 4,
+                  "top": 4,
+                }
+              }
+              testID="corner"
+            >
+              <View
+                accessibilityLabel="downloads.moreActions"
+                accessibilityRole="button"
+                accessible={true}
+              >
+                <View
+                  testID="menu-view"
+                >
+                  <Button
+                    onPress={[Function]}
+                    testID="open_in_files"
+                    title="common.openInFiles"
+                  />
+                  <Button
+                    onPress={[Function]}
+                    testID="share"
+                    title="common.share"
+                  />
+                  <Button
+                    onPress={[Function]}
+                    testID="delete"
+                    title="common.delete"
+                  />
+                  <View
+                    style={
+                      Object {
+                        "alignSelf": "center",
+                        "overflow": "hidden",
+                      }
+                    }
+                  >
+                    <View>
+                      <View
+                        style={
+                          Object {
+                            "alignItems": "center",
+                            "backgroundColor": "transparent",
+                            "justifyContent": "center",
+                          }
+                        }
+                      >
+                        <Text />
+                      </View>
+                    </View>
+                  </View>
+                </View>
+              </View>
+            </View>
+            <Text
+              ellipsizeMode="tail"
+              numberOfLines={2}
+              style={
+                Object {
+                  "color": "#ffffff",
+                  "fontWeight": "bold",
+                }
+              }
+              testID="title"
+            >
+              other title
+            </Text>
+            <Text
+              ellipsizeMode="tail"
+              numberOfLines={1}
+              style={
+                Object {
+                  "color": "#ffffff",
+                  "fontSize": 12,
+                }
+              }
+              testID="subtitle"
+            >
+              other file name.mp4
+            </Text>
+          </View>
+          <View
+            accessibilityLabel="title, file name.mp4"
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              Array [
+                Object {
+                  "aspectRatio": 1,
+                  "borderRadius": 8,
+                  "flexBasis": "46%",
+                  "justifyContent": "flex-end",
+                  "marginBottom": 12,
+                  "padding": 8,
+                },
+                Object {
+                  "backgroundColor": "#5B8DEF",
+                },
+                undefined,
+              ]
+            }
+            testID="tile"
+          >
+            <View
+              style={
+                Object {
+                  "overflow": "hidden",
+                }
+              }
+            >
+              <View
+                style={
+                  Object {
+                    "alignSelf": "center",
+                    "opacity": 0.35,
+                    "position": "absolute",
+                    "top": "30%",
+                  }
+                }
+                testID="watermark-icon"
+              >
+                <View
+                  style={
+                    Object {
+                      "alignItems": "center",
+                      "backgroundColor": "transparent",
+                      "justifyContent": "center",
+                    }
+                  }
+                >
+                  <Text />
+                </View>
+              </View>
+            </View>
+            <View
+              style={
+                Object {
+                  "position": "absolute",
+                  "right": 4,
+                  "top": 4,
+                }
+              }
+              testID="corner"
+            >
+              <View
+                accessibilityLabel="downloads.moreActions"
+                accessibilityRole="button"
+                accessible={true}
+              >
+                <View
+                  testID="menu-view"
+                >
+                  <Button
+                    onPress={[Function]}
+                    testID="open_in_files"
+                    title="common.openInFiles"
+                  />
+                  <Button
+                    onPress={[Function]}
+                    testID="share"
+                    title="common.share"
+                  />
+                  <Button
+                    onPress={[Function]}
+                    testID="delete"
+                    title="common.delete"
+                  />
+                  <View
+                    style={
+                      Object {
+                        "alignSelf": "center",
+                        "overflow": "hidden",
+                      }
+                    }
+                  >
+                    <View>
+                      <View
+                        style={
+                          Object {
+                            "alignItems": "center",
+                            "backgroundColor": "transparent",
+                            "justifyContent": "center",
+                          }
+                        }
+                      >
+                        <Text />
+                      </View>
+                    </View>
+                  </View>
+                </View>
+              </View>
+            </View>
+            <Text
+              ellipsizeMode="tail"
+              numberOfLines={2}
+              style={
+                Object {
+                  "color": "#ffffff",
+                  "fontWeight": "bold",
+                }
+              }
+              testID="title"
+            >
+              title
+            </Text>
+            <Text
+              ellipsizeMode="tail"
+              numberOfLines={1}
+              style={
+                Object {
+                  "color": "#ffffff",
+                  "fontSize": 12,
+                }
+              }
+              testID="subtitle"
+            >
+              file name.mp4
+            </Text>
           </View>
         </View>
-      </View>
-      <View
-        onLayout={[Function]}
-      >
-        <View
-          style={
-            Object {
-              "height": 0.5,
-            }
-          }
-        />
       </View>
     </View>
   </RCTScrollView>
