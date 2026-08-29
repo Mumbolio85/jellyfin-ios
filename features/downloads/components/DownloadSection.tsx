@@ -7,7 +7,7 @@
  */
 
 import React, { type FC } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from 'react-native-elements';
 
 import type DownloadModel from '../../../models/DownloadModel';
@@ -18,13 +18,17 @@ import type { DownloadTileCategory } from '../utils/mediaTypeIcon';
 import DownloadTile from './DownloadTile';
 
 interface DownloadSectionProps {
-	title: string;
+	title?: string;
 	category: DownloadTileCategory;
 	groups: DownloadTileGroup[];
 	onAction: (item: DownloadModel, action: DownloadAction) => void;
-	onOpenGroup: (group: DownloadTileGroup) => void;
-	onDeleteGroup: (group: DownloadTileGroup) => void;
+	onOpenGroup?: (group: DownloadTileGroup) => void;
+	onDeleteGroup?: (group: DownloadTileGroup) => void;
 }
+
+const COLUMNS = 3;
+const SPACING = 12;
+const HORIZONTAL_PADDING = 15;
 
 const DownloadSection: FC<DownloadSectionProps> = ({
 	title,
@@ -34,15 +38,20 @@ const DownloadSection: FC<DownloadSectionProps> = ({
 	onOpenGroup,
 	onDeleteGroup
 }) => {
+	const { width } = useWindowDimensions();
+	const tileWidth = (width - HORIZONTAL_PADDING * 2 - SPACING * (COLUMNS - 1)) / COLUMNS;
+
 	if (groups.length < 1) return null;
 
 	return (
 		<View testID='section'>
-			<Text testID='section-title' h4 style={styles.title}>
-				{title}
-			</Text>
+			{!!title &&
+				<Text testID='section-title' h4 style={styles.title}>
+					{title}
+				</Text>
+			}
 			<View style={styles.grid}>
-				{groups.map(group => (
+				{groups.map((group, index) => (
 					<DownloadTile
 						key={group.key}
 						group={group}
@@ -50,6 +59,11 @@ const DownloadSection: FC<DownloadSectionProps> = ({
 						onAction={onAction}
 						onOpenGroup={onOpenGroup}
 						onDeleteGroup={onDeleteGroup}
+						style={{
+							width: tileWidth,
+							marginRight: (index + 1) % COLUMNS === 0 ? 0 : SPACING,
+							marginBottom: SPACING
+						}}
 					/>
 				))}
 			</View>
@@ -59,14 +73,13 @@ const DownloadSection: FC<DownloadSectionProps> = ({
 
 const styles = StyleSheet.create({
 	title: {
-		marginHorizontal: 15,
+		marginHorizontal: HORIZONTAL_PADDING,
 		marginTop: 15
 	},
 	grid: {
 		flexDirection: 'row',
 		flexWrap: 'wrap',
-		justifyContent: 'space-between',
-		paddingHorizontal: 15,
+		paddingHorizontal: HORIZONTAL_PADDING,
 		paddingTop: 10
 	}
 });

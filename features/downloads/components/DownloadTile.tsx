@@ -23,7 +23,11 @@ import { DownloadStatus } from '../constants/DownloadStatus';
 import { getDownloadItemActions } from '../utils/downloadItemActions';
 import type { DownloadTileGroup } from '../utils/groupDownloads';
 import { getTileIcon, type DownloadTileCategory } from '../utils/mediaTypeIcon';
-import { getTileColor } from '../utils/tileColor';
+import { getTileGradientColors, interpolateColor } from '../utils/tileColor';
+
+const GRADIENT_BAND_COUNT = 60;
+const BOTTOM_FADE_START = 0.85;
+const BOTTOM_FADE_AMOUNT = 0.35;
 
 interface DownloadTileProps {
 	group: DownloadTileGroup;
@@ -50,6 +54,25 @@ const DownloadTile: FC<DownloadTileProps> = ({
 	// Non-Complete leaf tiles (Pending/Downloading) have nothing selectable/openable yet.
 	const isPressable = group.isFolder || !!item?.isComplete;
 	const isSelected = group.items.every(i => downloadsSelectionStore.selectedKeys.has(i.key));
+
+	const gradientBands = useMemo(() => {
+		const [ from, to ] = getTileGradientColors(group.title);
+		// Normalized so the rise hits full brightness at BOTTOM_FADE_START rather than capping below it.
+		const riseAt = (x: number) => 1 - Math.exp(-x / 0.45);
+		const riseAtFadeStart = riseAt(BOTTOM_FADE_START);
+
+		return Array.from({ length: GRADIENT_BAND_COUNT }, (_, i) => {
+			const x = i / (GRADIENT_BAND_COUNT - 1);
+			let position;
+			if (x <= BOTTOM_FADE_START) {
+				position = riseAt(x) / riseAtFadeStart;
+			} else {
+				const f = (x - BOTTOM_FADE_START) / (1 - BOTTOM_FADE_START);
+				position = 1 - BOTTOM_FADE_AMOUNT * f * f;
+			}
+			return interpolateColor(from, to, position);
+		});
+	}, [ group.title ]);
 
 	const subtitle = useMemo(() => {
 		if (group.isFolder) {
@@ -140,7 +163,7 @@ const DownloadTile: FC<DownloadTileProps> = ({
 
 		switch (item?.status) {
 			case DownloadStatus.Downloading:
-				return <ActivityIndicator testID='loading-indicator' />;
+				return <ActivityIndicator testID='loading-indicator' color={theme.colors?.black} />;
 			case DownloadStatus.Failed:
 				return (
 					<Icon
@@ -170,20 +193,36 @@ const DownloadTile: FC<DownloadTileProps> = ({
 	};
 
 	return (
-		<Pressable
-			testID='tile'
-			onPress={isPressable ? onPressTile : undefined}
-			accessibilityLabel={[ group.title, subtitle ].filter(text => !!text).join(', ')}
-			style={[ styles.tile, { backgroundColor: getTileColor(group.title) }, style ]}
-		>
-			<Icon
-				testID='watermark-icon'
-				name={getTileIcon(category)}
-				type='ionicon'
-				color={theme.colors?.white}
-				size={48}
-				style={styles.watermark}
-			/>
+		<View style={[ styles.tile, style ]}>
+			{gradientBands.map((color, i) => (
+				<View key={i} style={{ flex: 1, backgroundColor: color }} />
+			))}
+
+			{/* The corner control is a sibling rendered on top, not a child, so its taps can't also reach this press area. */}
+			<Pressable
+				testID='tile'
+				onPress={isPressable ? onPressTile : undefined}
+				accessibilityLabel={[ group.title, subtitle ].filter(text => !!text).join(', ')}
+				style={styles.pressArea}
+			>
+				<Icon
+					testID='watermark-icon'
+					name={getTileIcon(category)}
+					type='ionicon'
+					color={theme.colors?.white}
+					size={48}
+					containerStyle={styles.watermark}
+				/>
+
+				<Text testID='title' style={[ styles.title, { color: theme.colors?.white }]}>
+					{group.title}
+				</Text>
+				{!!subtitle &&
+					<Text testID='subtitle' numberOfLines={1} ellipsizeMode='tail' style={[ styles.subtitle, { color: theme.colors?.white }]}>
+						{subtitle}
+					</Text>
+				}
+			</Pressable>
 
 			<View testID='corner' style={styles.corner}>
 				{renderCorner()}
@@ -194,31 +233,24 @@ const DownloadTile: FC<DownloadTileProps> = ({
 					testID='folder-badge'
 					name='layers-outline'
 					type='ionicon'
-					color={theme.colors?.white}
+					color='#E8E8E8'
 					size={16}
-					style={styles.folderBadge}
+					containerStyle={styles.folderBadge}
 				/>
 			}
-
-			<Text testID='title' numberOfLines={2} ellipsizeMode='tail' style={[ styles.title, { color: theme.colors?.white }]}>
-				{group.title}
-			</Text>
-			{!!subtitle &&
-				<Text testID='subtitle' numberOfLines={1} ellipsizeMode='tail' style={[ styles.subtitle, { color: theme.colors?.white }]}>
-					{subtitle}
-				</Text>
-			}
-		</Pressable>
+		</View>
 	);
 };
 
 const styles = StyleSheet.create({
 	tile: {
-		flexBasis: '46%',
-		aspectRatio: 1,
+		aspectRatio: 2 / 3,
 		borderRadius: 8,
+		overflow: 'hidden'
+	},
+	pressArea: {
+		...StyleSheet.absoluteFillObject,
 		padding: 8,
-		marginBottom: 12,
 		justifyContent: 'flex-end'
 	},
 	watermark: {

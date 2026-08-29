@@ -13,12 +13,12 @@ import * as Linking from 'expo-linking';
 import * as Sharing from 'expo-sharing';
 import React, { useCallback, useContext, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet } from 'react-native';
 import { Button, ThemeContext } from 'react-native-elements';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Screens } from '../constants/Screens';
-import DownloadTile from '../features/downloads/components/DownloadTile';
+import DownloadSection from '../features/downloads/components/DownloadSection';
 import { DownloadAction } from '../features/downloads/constants/DownloadAction';
 import { DownloadStatus } from '../features/downloads/constants/DownloadStatus';
 import { useDeleteDownloads } from '../features/downloads/hooks/useDeleteDownloads';
@@ -54,6 +54,10 @@ const DownloadSeriesScreen = () => {
 	), [ allDownloads, groupKey ]);
 
 	const category = groupItems[0]?.item.Album ? 'music' : 'show';
+
+	const tileGroups = useMemo(() => (
+		groupItems.map(item => ({ key: item.key, title: item.title, items: [ item ], isFolder: false }))
+	), [ groupItems ]);
 
 	const selectedDownloads = useMemo(() => (
 		allDownloads.filter(d => downloadsSelectionStore.selectedKeys.has(d.key))
@@ -151,16 +155,11 @@ const DownloadSeriesScreen = () => {
 			edges={[ 'right', 'left' ]}
 		>
 			<ScrollView>
-				<View style={styles.grid}>
-					{groupItems.map(item => (
-						<DownloadTile
-							key={item.key}
-							group={{ key: item.key, title: item.title, items: [ item ], isFolder: false }}
-							category={category}
-							onAction={onAction}
-						/>
-					))}
-				</View>
+				<DownloadSection
+					category={category}
+					groups={tileGroups}
+					onAction={onAction}
+				/>
 			</ScrollView>
 		</SafeAreaView>
 	);
@@ -175,13 +174,6 @@ const styles = StyleSheet.create({
 	},
 	rightButton: {
 		marginRight: 8
-	},
-	grid: {
-		flexDirection: 'row',
-		flexWrap: 'wrap',
-		justifyContent: 'space-between',
-		paddingHorizontal: 15,
-		paddingTop: 15
 	}
 });
 

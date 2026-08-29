@@ -9,6 +9,7 @@
 import { createStackNavigator } from '@react-navigation/stack';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { StyleSheet } from 'react-native';
 
 import { Screens } from '../constants/Screens';
 import DownloadScreen from '../screens/DownloadScreen';
@@ -37,12 +38,20 @@ const DownloadsNavigator = () => {
 				name={Screens.DownloadSeriesScreen}
 				component={DownloadSeriesScreen}
 				options={({ route }) => ({
-					title: route.params.groupTitle
+					title: route.params.groupTitle,
+					headerBackTitleVisible: false,
+					headerLeftContainerStyle: styles.headerLeft
 				})}
 			/>
 		</DownloadsStack.Navigator>
 	);
 };
+
+const styles = StyleSheet.create({
+	headerLeft: {
+		paddingLeft: 8
+	}
+});
 
 DownloadsNavigator.displayName = Screens.DownloadsTab;
 
