@@ -25,7 +25,8 @@ import type { DownloadTileGroup } from '../utils/groupDownloads';
 import { getTileIcon, type DownloadTileCategory } from '../utils/mediaTypeIcon';
 import { getTileGradientColors, interpolateColor } from '../utils/tileColor';
 
-const GRADIENT_BAND_COUNT = 60;
+const GRADIENT_BAND_COUNT = 75
+;
 const BOTTOM_FADE_START = 0.85;
 const BOTTOM_FADE_AMOUNT = 0.35;
 
