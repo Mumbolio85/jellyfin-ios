@@ -6,6 +6,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import type { DownloadsStackParams } from '../navigation/DownloadsNavigator';
 import type { HomeStackParams } from '../navigation/HomeNavigator';
 import type { RootNavigatorParams } from '../navigation/RootNavigator';
 import type { SettingsStackParams } from '../navigation/SettingsNavigator';
@@ -17,6 +18,7 @@ declare global {
 		interface RootParamList extends
 			RootNavigatorParams,
 			AppStackParams,
+			DownloadsStackParams,
 			HomeStackParams,
 			SettingsStackParams,
 			TabNavigatorParams { }

@@ -15,239 +15,64 @@ exports[`DownloadScreen should render correctly 1`] = `
     }
   }
 >
-  <RCTScrollView
-    ListFooterComponent={[Function]}
-    ListHeaderComponent={[Function]}
-    data={
-      Array [
-        DownloadModel {
-          "apiKey": "api-key",
-          "canPlay": false,
-          "downloadUrl": "https://example.com/download",
-          "filename": "file name.mkv",
-          "isNew": true,
-          "item": Object {
-            "Id": "item-id",
-            "Name": "title",
-            "ServerId": "server-id",
-          },
-          "serverUrl": "https://example.com/",
-          "sessionId": "uuid-0",
-          "status": "pending",
-        },
-        DownloadModel {
-          "apiKey": "api-key",
-          "canPlay": false,
-          "downloadUrl": "https://test2.example.com/download",
-          "filename": "other file name.mkv",
-          "isNew": true,
-          "item": Object {
-            "Id": "item-id-2",
-            "Name": "other title",
-            "ServerId": "server-id",
-          },
-          "serverUrl": "https://test2.example.com/",
-          "sessionId": "uuid-1",
-          "status": "pending",
-        },
-      ]
-    }
-    extraData={
-      Map {
-        "server-id_item-id" => DownloadModel {
-          "apiKey": "api-key",
-          "canPlay": false,
-          "downloadUrl": "https://example.com/download",
-          "filename": "file name.mkv",
-          "isNew": true,
-          "item": Object {
-            "Id": "item-id",
-            "Name": "title",
-            "ServerId": "server-id",
-          },
-          "serverUrl": "https://example.com/",
-          "sessionId": "uuid-0",
-          "status": "pending",
-        },
-        "server-id_item-id-2" => DownloadModel {
-          "apiKey": "api-key",
-          "canPlay": false,
-          "downloadUrl": "https://test2.example.com/download",
-          "filename": "other file name.mkv",
-          "isNew": true,
-          "item": Object {
-            "Id": "item-id-2",
-            "Name": "other title",
-            "ServerId": "server-id",
-          },
-          "serverUrl": "https://test2.example.com/",
-          "sessionId": "uuid-1",
-          "status": "pending",
-        },
-      }
-    }
-    getItem={[Function]}
-    getItemCount={[Function]}
-    keyExtractor={[Function]}
-    onContentSizeChange={[Function]}
-    onLayout={[Function]}
-    onMomentumScrollBegin={[Function]}
-    onMomentumScrollEnd={[Function]}
-    onScroll={[Function]}
-    onScrollBeginDrag={[Function]}
-    onScrollEndDrag={[Function]}
-    removeClippedSubviews={false}
-    renderItem={[Function]}
-    scrollEventThrottle={50}
-    stickyHeaderIndices={Array []}
-    viewabilityConfigCallbackPairs={Array []}
-  >
+  <RCTScrollView>
     <View>
       <View
-        onLayout={[Function]}
+        style={
+          Object {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "paddingHorizontal": 15,
+            "paddingTop": 15,
+          }
+        }
       >
-        <View
+        <Text
           style={
             Object {
-              "height": 0.5,
+              "color": "#242424",
+              "marginRight": 6,
+              "opacity": 0.6,
             }
           }
-        />
-      </View>
-      <View
-        onLayout={[Function]}
-        style={null}
-      >
-        <View
-          testID="list-item"
         >
+          downloads.sortBy
+        </Text>
+        <View
+          testID="sort-menu"
+        >
+          <Button
+            onPress={[Function]}
+            testID="name"
+            title="downloads.sortByName"
+          />
+          <Button
+            onPress={[Function]}
+            testID="date"
+            title="downloads.sortByDate"
+          />
           <View
             style={
               Object {
                 "alignItems": "center",
-                "backgroundColor": "#ffffff",
-                "borderBottomWidth": 0.5,
-                "borderColor": "#bcbbc1",
-                "borderTopWidth": 0.5,
                 "flexDirection": "row",
-                "padding": 14,
               }
             }
-            testID="padView"
+            testID="sort-button"
           >
-            <View
+            <Text
               style={
-                Array [
-                  Object {
-                    "alignItems": "flex-start",
-                    "flex": 1,
-                    "justifyContent": "center",
-                  },
-                  undefined,
-                ]
-              }
-              theme={
                 Object {
-                  "colors": Object {
-                    "black": "#242424",
-                    "disabled": "hsl(208, 8%, 90%)",
-                    "divider": "#bcbbc1",
-                    "error": "#ff190c",
-                    "grey0": "#393e42",
-                    "grey1": "#43484d",
-                    "grey2": "#5e6977",
-                    "grey3": "#86939e",
-                    "grey4": "#bdc6cf",
-                    "grey5": "#e1e8ee",
-                    "greyOutline": "#bbb",
-                    "platform": Object {
-                      "android": Object {
-                        "error": "#f44336",
-                        "grey": "rgba(0, 0, 0, 0.54)",
-                        "primary": "#2196f3",
-                        "searchBg": "#dcdce1",
-                        "secondary": "#9C27B0",
-                        "success": "#4caf50",
-                        "warning": "#ffeb3b",
-                      },
-                      "default": Object {
-                        "error": "#ff3b30",
-                        "grey": "#7d7d7d",
-                        "primary": "#007aff",
-                        "searchBg": "#dcdce1",
-                        "secondary": "#5856d6",
-                        "success": "#4cd964",
-                        "warning": "#ffcc00",
-                      },
-                      "ios": Object {
-                        "error": "#ff3b30",
-                        "grey": "#7d7d7d",
-                        "primary": "#007aff",
-                        "searchBg": "#dcdce1",
-                        "secondary": "#5856d6",
-                        "success": "#4cd964",
-                        "warning": "#ffcc00",
-                      },
-                      "web": Object {
-                        "error": "#ff190c",
-                        "grey": "#393e42",
-                        "primary": "#2089dc",
-                        "searchBg": "#303337",
-                        "secondary": "#ca71eb",
-                        "success": "#52c41a",
-                        "warning": "#faad14",
-                      },
-                    },
-                    "primary": "#2089dc",
-                    "searchBg": "#303337",
-                    "secondary": "#ca71eb",
-                    "success": "#52c41a",
-                    "warning": "#faad14",
-                    "white": "#ffffff",
-                  },
+                  "color": "#2089dc",
+                  "marginRight": 4,
                 }
               }
             >
-              <Text
-                ellipsizeMode="tail"
-                numberOfLines={1}
-                style={
-                  Object {
-                    "backgroundColor": "transparent",
-                    "color": "#242424",
-                    "fontSize": 17,
-                  }
-                }
-                testID="title"
-              >
-                title
-              </Text>
-              <Text
-                ellipsizeMode="tail"
-                numberOfLines={1}
-                style={
-                  Object {
-                    "backgroundColor": "transparent",
-                    "color": "#242424",
-                    "fontSize": 15,
-                  }
-                }
-                testID="subtitle"
-              >
-                file name.mp4
-              </Text>
-            </View>
+              downloads.sortByDate
+            </Text>
             <View
               style={
                 Object {
-                  "paddingLeft": 16,
-                }
-              }
-            />
-            <View
-              style={
-                Object {
-                  "alignSelf": "center",
                   "overflow": "hidden",
                 }
               }
@@ -270,106 +95,506 @@ exports[`DownloadScreen should render correctly 1`] = `
         </View>
       </View>
       <View
-        onLayout={[Function]}
-        style={null}
+        testID="section"
       >
+        <Text
+          style={
+            Object {
+              "color": "#242424",
+              "fontSize": 28.285714285714285,
+              "marginHorizontal": 15,
+              "marginTop": 15,
+            }
+          }
+          testID="section-title"
+        >
+          downloads.sections.movies
+        </Text>
         <View
-          testID="list-item"
+          style={
+            Object {
+              "flexDirection": "row",
+              "flexWrap": "wrap",
+              "paddingHorizontal": 15,
+              "paddingTop": 10,
+            }
+          }
         >
           <View
             style={
-              Object {
-                "alignItems": "center",
-                "backgroundColor": "#ffffff",
-                "borderBottomWidth": 0.5,
-                "borderColor": "#bcbbc1",
-                "flexDirection": "row",
-                "padding": 14,
-              }
+              Array [
+                Object {
+                  "aspectRatio": 0.6666666666666666,
+                  "borderRadius": 8,
+                  "overflow": "hidden",
+                },
+                Object {
+                  "marginBottom": 12,
+                  "marginRight": 12,
+                  "width": 232,
+                },
+              ]
             }
-            testID="padView"
           >
             <View
               style={
-                Array [
-                  Object {
-                    "alignItems": "flex-start",
-                    "flex": 1,
-                    "justifyContent": "center",
-                  },
-                  undefined,
-                ]
-              }
-              theme={
                 Object {
-                  "colors": Object {
-                    "black": "#242424",
-                    "disabled": "hsl(208, 8%, 90%)",
-                    "divider": "#bcbbc1",
-                    "error": "#ff190c",
-                    "grey0": "#393e42",
-                    "grey1": "#43484d",
-                    "grey2": "#5e6977",
-                    "grey3": "#86939e",
-                    "grey4": "#bdc6cf",
-                    "grey5": "#e1e8ee",
-                    "greyOutline": "#bbb",
-                    "platform": Object {
-                      "android": Object {
-                        "error": "#f44336",
-                        "grey": "rgba(0, 0, 0, 0.54)",
-                        "primary": "#2196f3",
-                        "searchBg": "#dcdce1",
-                        "secondary": "#9C27B0",
-                        "success": "#4caf50",
-                        "warning": "#ffeb3b",
-                      },
-                      "default": Object {
-                        "error": "#ff3b30",
-                        "grey": "#7d7d7d",
-                        "primary": "#007aff",
-                        "searchBg": "#dcdce1",
-                        "secondary": "#5856d6",
-                        "success": "#4cd964",
-                        "warning": "#ffcc00",
-                      },
-                      "ios": Object {
-                        "error": "#ff3b30",
-                        "grey": "#7d7d7d",
-                        "primary": "#007aff",
-                        "searchBg": "#dcdce1",
-                        "secondary": "#5856d6",
-                        "success": "#4cd964",
-                        "warning": "#ffcc00",
-                      },
-                      "web": Object {
-                        "error": "#ff190c",
-                        "grey": "#393e42",
-                        "primary": "#2089dc",
-                        "searchBg": "#303337",
-                        "secondary": "#ca71eb",
-                        "success": "#52c41a",
-                        "warning": "#faad14",
-                      },
-                    },
-                    "primary": "#2089dc",
-                    "searchBg": "#303337",
-                    "secondary": "#ca71eb",
-                    "success": "#52c41a",
-                    "warning": "#faad14",
-                    "white": "#ffffff",
-                  },
+                  "backgroundColor": "#193263",
+                  "flex": 1,
                 }
               }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#1c376d",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#1e3c77",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#204080",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#224588",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#244890",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#264c97",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#28509e",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#2953a4",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#2b56aa",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#2c58b0",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#2e5bb5",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#2f5eba",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3060bf",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3162c3",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3264c7",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3366ca",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3467ce",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3569d1",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#356bd4",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#366cd7",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#376dda",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#376fdc",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3870de",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3871e1",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3972e3",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3973e4",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3a74e6",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3a74e8",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3b75e9",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3b76eb",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3b77ec",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3c77ed",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3c78ee",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3c78f0",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3c79f1",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3d79f2",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3d7af2",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3d7af3",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3d7bf4",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3d7bf5",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3e7bf5",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3e7cf6",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3e7cf7",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3e7cf7",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3e7cf8",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3e7df8",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3e7df9",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3f7df9",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3f7df9",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              accessibilityLabel="other title, other file name.mp4"
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                Object {
+                  "bottom": 0,
+                  "justifyContent": "flex-end",
+                  "left": 0,
+                  "padding": 8,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                }
+              }
+              testID="tile"
             >
-              <Text
-                ellipsizeMode="tail"
-                numberOfLines={1}
+              <View
                 style={
                   Object {
-                    "backgroundColor": "transparent",
-                    "color": "#242424",
-                    "fontSize": 17,
+                    "alignSelf": "center",
+                    "opacity": 0.35,
+                    "overflow": "hidden",
+                    "position": "absolute",
+                    "top": "30%",
+                  }
+                }
+              >
+                <View
+                  testID="watermark-icon"
+                >
+                  <View
+                    style={
+                      Object {
+                        "alignItems": "center",
+                        "backgroundColor": "transparent",
+                        "justifyContent": "center",
+                      }
+                    }
+                  >
+                    <Text />
+                  </View>
+                </View>
+              </View>
+              <Text
+                style={
+                  Object {
+                    "color": "#ffffff",
+                    "fontWeight": "bold",
                   }
                 }
                 testID="title"
@@ -381,9 +606,8 @@ exports[`DownloadScreen should render correctly 1`] = `
                 numberOfLines={1}
                 style={
                   Object {
-                    "backgroundColor": "transparent",
-                    "color": "#242424",
-                    "fontSize": 15,
+                    "color": "#ffffff",
+                    "fontSize": 12,
                   }
                 }
                 testID="subtitle"
@@ -394,45 +618,617 @@ exports[`DownloadScreen should render correctly 1`] = `
             <View
               style={
                 Object {
-                  "paddingLeft": 16,
+                  "position": "absolute",
+                  "right": 4,
+                  "top": 4,
+                }
+              }
+              testID="corner"
+            >
+              <View
+                accessibilityLabel="downloads.moreActions"
+                accessibilityRole="button"
+                accessible={true}
+              >
+                <View
+                  testID="menu-view"
+                >
+                  <Button
+                    onPress={[Function]}
+                    testID="open_in_files"
+                    title="common.openInFiles"
+                  />
+                  <Button
+                    onPress={[Function]}
+                    testID="share"
+                    title="common.share"
+                  />
+                  <Button
+                    onPress={[Function]}
+                    testID="delete"
+                    title="common.delete"
+                  />
+                  <View
+                    style={
+                      Object {
+                        "alignSelf": "center",
+                        "overflow": "hidden",
+                      }
+                    }
+                  >
+                    <View>
+                      <View
+                        style={
+                          Object {
+                            "alignItems": "center",
+                            "backgroundColor": "transparent",
+                            "justifyContent": "center",
+                          }
+                        }
+                      >
+                        <Text />
+                      </View>
+                    </View>
+                  </View>
+                </View>
+              </View>
+            </View>
+          </View>
+          <View
+            style={
+              Array [
+                Object {
+                  "aspectRatio": 0.6666666666666666,
+                  "borderRadius": 8,
+                  "overflow": "hidden",
+                },
+                Object {
+                  "marginBottom": 12,
+                  "marginRight": 12,
+                  "width": 232,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#193263",
+                  "flex": 1,
                 }
               }
             />
             <View
               style={
                 Object {
-                  "alignSelf": "center",
-                  "overflow": "hidden",
+                  "backgroundColor": "#1c376d",
+                  "flex": 1,
                 }
               }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#1e3c77",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#204080",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#224588",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#244890",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#264c97",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#28509e",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#2953a4",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#2b56aa",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#2c58b0",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#2e5bb5",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#2f5eba",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3060bf",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3162c3",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3264c7",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3366ca",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3467ce",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3569d1",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#356bd4",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#366cd7",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#376dda",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#376fdc",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3870de",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3871e1",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3972e3",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3973e4",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3a74e6",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3a74e8",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3b75e9",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3b76eb",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3b77ec",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3c77ed",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3c78ee",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3c78f0",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3c79f1",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3d79f2",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3d7af2",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3d7af3",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3d7bf4",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3d7bf5",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3e7bf5",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3e7cf6",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3e7cf7",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3e7cf7",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3e7cf8",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3e7df8",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3e7df9",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3f7df9",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              style={
+                Object {
+                  "backgroundColor": "#3f7df9",
+                  "flex": 1,
+                }
+              }
+            />
+            <View
+              accessibilityLabel="title, file name.mp4"
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                Object {
+                  "bottom": 0,
+                  "justifyContent": "flex-end",
+                  "left": 0,
+                  "padding": 8,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                }
+              }
+              testID="tile"
             >
-              <View>
-                <View
-                  style={
-                    Object {
-                      "alignItems": "center",
-                      "backgroundColor": "transparent",
-                      "justifyContent": "center",
-                    }
+              <View
+                style={
+                  Object {
+                    "alignSelf": "center",
+                    "opacity": 0.35,
+                    "overflow": "hidden",
+                    "position": "absolute",
+                    "top": "30%",
                   }
+                }
+              >
+                <View
+                  testID="watermark-icon"
                 >
-                  <Text />
+                  <View
+                    style={
+                      Object {
+                        "alignItems": "center",
+                        "backgroundColor": "transparent",
+                        "justifyContent": "center",
+                      }
+                    }
+                  >
+                    <Text />
+                  </View>
+                </View>
+              </View>
+              <Text
+                style={
+                  Object {
+                    "color": "#ffffff",
+                    "fontWeight": "bold",
+                  }
+                }
+                testID="title"
+              >
+                title
+              </Text>
+              <Text
+                ellipsizeMode="tail"
+                numberOfLines={1}
+                style={
+                  Object {
+                    "color": "#ffffff",
+                    "fontSize": 12,
+                  }
+                }
+                testID="subtitle"
+              >
+                file name.mp4
+              </Text>
+            </View>
+            <View
+              style={
+                Object {
+                  "position": "absolute",
+                  "right": 4,
+                  "top": 4,
+                }
+              }
+              testID="corner"
+            >
+              <View
+                accessibilityLabel="downloads.moreActions"
+                accessibilityRole="button"
+                accessible={true}
+              >
+                <View
+                  testID="menu-view"
+                >
+                  <Button
+                    onPress={[Function]}
+                    testID="open_in_files"
+                    title="common.openInFiles"
+                  />
+                  <Button
+                    onPress={[Function]}
+                    testID="share"
+                    title="common.share"
+                  />
+                  <Button
+                    onPress={[Function]}
+                    testID="delete"
+                    title="common.delete"
+                  />
+                  <View
+                    style={
+                      Object {
+                        "alignSelf": "center",
+                        "overflow": "hidden",
+                      }
+                    }
+                  >
+                    <View>
+                      <View
+                        style={
+                          Object {
+                            "alignItems": "center",
+                            "backgroundColor": "transparent",
+                            "justifyContent": "center",
+                          }
+                        }
+                      >
+                        <Text />
+                      </View>
+                    </View>
+                  </View>
                 </View>
               </View>
             </View>
           </View>
         </View>
-      </View>
-      <View
-        onLayout={[Function]}
-      >
-        <View
-          style={
-            Object {
-              "height": 0.5,
-            }
-          }
-        />
       </View>
     </View>
   </RCTScrollView>

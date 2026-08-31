@@ -34,7 +34,20 @@
     "noDownloads": {
         "heading": "No downloads",
         "description": "Content you download will appear here."
-    }
+    },
+    "sections": {
+      "movies": "Movies",
+      "shows": "Shows",
+      "music": "Music"
+    },
+    "selectedCount": "{{count}} Selected",
+    "episodeCount": "{{count}} Episodes",
+    "trackCount": "{{count}} Tracks",
+    "deleteAll": "Delete All",
+    "moreActions": "More Actions",
+    "sortBy": "Sort by",
+    "sortByName": "Name",
+    "sortByDate": "Date Added"
   },
   "home": {
     "errors": {

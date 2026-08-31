@@ -18,6 +18,8 @@ export const Screens = {
 	ErrorScreen: 'ErrorScreen',
 	// Downloads screens
 	DownloadsTab: 'Downloads',
+	DownloadsScreen: 'DownloadsScreen',
+	DownloadSeriesScreen: 'DownloadSeriesScreen',
 	// Settings screens
 	SettingsTab: 'Settings',
 	SettingsScreen: 'SettingsScreen',
